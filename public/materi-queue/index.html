@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Queue - Struktur Data</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/white.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Slide 1: Cover -->
+            <section data-background-gradient="linear-gradient(to bottom, #283593, #1565C0)">
+                <h1 style="color: white; font-size: 3em; margin-bottom: 0.5em;">QUEUE</h1>
+                <h3 style="color: #E3F2FD; margin-bottom: 1em;">Struktur Data & Algoritma</h3>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin-top: 2em;">
+                    <p style="color: white; font-size: 1.2em; margin: 10px 0;">📅 Tanggal: 01 Desember 2025</p>
+                    <p style="color: #E3F2FD; font-size: 1em; margin: 10px 0;">Materi Kuliah Struktur Data</p>
+                </div>
+            </section>
+
+            <!-- Slide 2: Agenda -->
+            <section>
+                <h2>📋 Agenda Pembelajaran</h2>
+                <div style="text-align: left; margin: 2em auto; max-width: 800px;">
+                    <div class="agenda-item">
+                        <h3>1️⃣ Definisi Queue</h3>
+                        <p>Konsep dasar dan karakteristik Queue</p>
+                    </div>
+                    <div class="agenda-item">
+                        <h3>2️⃣ Deklarasi Queue</h3>
+                        <p>Implementasi menggunakan Array & Linked List</p>
+                    </div>
+                    <div class="agenda-item">
+                        <h3>3️⃣ Circular Queue</h3>
+                        <p>Konsep dan implementasi Circular Queue</p>
+                    </div>
+                    <div class="agenda-item">
+                        <h3>4️⃣ Praktek & Studi Kasus</h3>
+                        <p>Implementasi kode dan penyelesaian masalah</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Definisi Queue - Part 1 -->
+            <section>
+                <section>
+                    <h2>🎯 Apa itu Queue?</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="definition-box">
+                            <p style="font-size: 1.3em; line-height: 1.8;">
+                                <strong>Queue</strong> adalah struktur data linear yang mengikuti prinsip 
+                                <span style="color: #1565C0; font-weight: bold;">FIFO (First In First Out)</span>
+                            </p>
+                            <p style="font-size: 1.1em; margin-top: 1em; color: #555;">
+                                Elemen yang pertama masuk akan menjadi elemen yang pertama keluar
+                            </p>
+                        </div>
+                        <div style="margin-top: 2em; text-align: center;">
+                            <img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20221213113312/Queue-Data-Structures.png" 
+                                 alt="Queue Illustration" style="max-width: 600px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>🌟 Analogi Queue dalam Kehidupan Nyata</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2em; margin-top: 2em;">
+                        <div class="example-card">
+                            <h3>🏪 Antrian Kasir</h3>
+                            <p>Orang yang datang pertama akan dilayani pertama</p>
+                        </div>
+                        <div class="example-card">
+                            <h3>🖨️ Print Queue</h3>
+                            <p>Dokumen yang dikirim pertama akan dicetak pertama</p>
+                        </div>
+                        <div class="example-card">
+                            <h3>📞 Call Center</h3>
+                            <p>Panggilan yang masuk pertama akan dijawab pertama</p>
+                        </div>
+                        <div class="example-card">
+                            <h3>🚗 Antrian Drive-Thru</h3>
+                            <p>Mobil yang datang pertama akan dilayani pertama</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>⚙️ Operasi Dasar Queue</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="operation-box">
+                            <h3>1. Enqueue (Insert)</h3>
+                            <p>Menambahkan elemen baru ke bagian <strong>belakang (rear)</strong> queue</p>
+                            <p style="color: #1565C0;">⏱️ Time Complexity: O(1)</p>
+                        </div>
+                        <div class="operation-box">
+                            <h3>2. Dequeue (Delete)</h3>
+                            <p>Menghapus elemen dari bagian <strong>depan (front)</strong> queue</p>
+                            <p style="color: #1565C0;">⏱️ Time Complexity: O(1)</p>
+                        </div>
+                        <div class="operation-box">
+                            <h3>3. Peek / Front</h3>
+                            <p>Melihat elemen di bagian depan tanpa menghapusnya</p>
+                            <p style="color: #1565C0;">⏱️ Time Complexity: O(1)</p>
+                        </div>
+                        <div class="operation-box">
+                            <h3>4. isEmpty</h3>
+                            <p>Mengecek apakah queue kosong</p>
+                            <p style="color: #1565C0;">⏱️ Time Complexity: O(1)</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>📊 Karakteristik Queue</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 800px;">
+                        <ul style="font-size: 1.2em; line-height: 2;">
+                            <li>✅ <strong>FIFO</strong> - First In First Out</li>
+                            <li>✅ Memiliki dua pointer: <strong>Front</strong> dan <strong>Rear</strong></li>
+                            <li>✅ Penambahan elemen hanya di <strong>Rear</strong></li>
+                            <li>✅ Penghapusan elemen hanya di <strong>Front</strong></li>
+                            <li>✅ Akses elemen hanya di ujung-ujung queue</li>
+                            <li>✅ Tidak bisa mengakses elemen di tengah secara langsung</li>
+                        </ul>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 4: Deklarasi Queue dengan Array -->
+            <section>
+                <section>
+                    <h2>📦 Implementasi Queue dengan Array</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <h3>Konsep Dasar</h3>
+                        <ul style="font-size: 1.1em; line-height: 1.8;">
+                            <li>Menggunakan array dengan ukuran tetap (fixed size)</li>
+                            <li>Menggunakan dua variabel: <code>front</code> dan <code>rear</code></li>
+                            <li><code>front</code>: index elemen pertama</li>
+                            <li><code>rear</code>: index elemen terakhir</li>
+                        </ul>
+                        <div style="margin-top: 2em; padding: 20px; background: #f5f5f5; border-radius: 10px;">
+                            <h4>Visualisasi:</h4>
+                            <pre style="font-size: 0.9em;">
+Front                                    Rear
+  ↓                                        ↓
+[10] [20] [30] [40] [50] [ ] [ ] [ ] [ ] [ ]
+  0    1    2    3    4   5   6   7   8   9
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>💻 Kode: Queue dengan Array (JavaScript)</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+class QueueArray {
+    constructor(size) {
+        this.items = new Array(size);
+        this.front = -1;
+        this.rear = -1;
+        this.size = size;
+    }
+
+    // Cek apakah queue kosong
+    isEmpty() {
+        return this.front === -1;
+    }
+
+    // Cek apakah queue penuh
+    isFull() {
+        return this.rear === this.size - 1;
+    }
+
+    // Enqueue: Tambah elemen ke rear
+    enqueue(element) {
+        if (this.isFull()) {
+            console.log("Queue Overflow! Queue sudah penuh.");
+            return false;
+        }
+        
+        if (this.front === -1) {
+            this.front = 0;
+        }
+        
+        this.rear++;
+        this.items[this.rear] = element;
+        console.log(`${element} ditambahkan ke queue`);
+        return true;
+    }
+
+    // Dequeue: Hapus elemen dari front
+    dequeue() {
+        if (this.isEmpty()) {
+            console.log("Queue Underflow! Queue kosong.");
+            return null;
+        }
+        
+        const element = this.items[this.front];
+        
+        // Jika hanya ada 1 elemen
+        if (this.front === this.rear) {
+            this.front = -1;
+            this.rear = -1;
+        } else {
+            this.front++;
+        }
+        
+        console.log(`${element} dihapus dari queue`);
+        return element;
+    }
+
+    // Peek: Lihat elemen di front
+    peek() {
+        if (this.isEmpty()) {
+            console.log("Queue kosong!");
+            return null;
+        }
+        return this.items[this.front];
+    }
+
+    // Display: Tampilkan semua elemen
+    display() {
+        if (this.isEmpty()) {
+            console.log("Queue kosong!");
+            return;
+        }
+        
+        let str = "Queue: ";
+        for (let i = this.front; i <= this.rear; i++) {
+            str += this.items[i] + " ";
+        }
+        console.log(str);
+    }
+}
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>🎮 Demo: Queue dengan Array</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+// Membuat queue dengan kapasitas 5
+const queue = new QueueArray(5);
+
+// Enqueue beberapa elemen
+queue.enqueue(10);  // Output: 10 ditambahkan ke queue
+queue.enqueue(20);  // Output: 20 ditambahkan ke queue
+queue.enqueue(30);  // Output: 30 ditambahkan ke queue
+queue.enqueue(40);  // Output: 40 ditambahkan ke queue
+
+queue.display();    // Output: Queue: 10 20 30 40
+
+// Peek elemen depan
+console.log("Front element:", queue.peek());  // Output: 10
+
+// Dequeue beberapa elemen
+queue.dequeue();    // Output: 10 dihapus dari queue
+queue.dequeue();    // Output: 20 dihapus dari queue
+
+queue.display();    // Output: Queue: 30 40
+
+// Enqueue lagi
+queue.enqueue(50);  // Output: 50 ditambahkan ke queue
+queue.enqueue(60);  // Output: 60 ditambahkan ke queue
+
+queue.display();    // Output: Queue: 30 40 50 60
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>⚠️ Masalah Queue dengan Array</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="problem-box">
+                            <h3>🔴 Problem: Wasted Space</h3>
+                            <pre style="font-size: 0.8em; background: #fff3cd; padding: 15px; border-radius: 5px;">
+Kondisi Awal:
+Front                    Rear
+  ↓                        ↓
+[10] [20] [30] [40] [50] [ ] [ ] [ ] [ ] [ ]
+
+Setelah 3x Dequeue:
+                    Front  Rear
+                      ↓      ↓
+[ X] [ X] [ X] [40] [50] [ ] [ ] [ ] [ ] [ ]
+
+❌ Space di depan tidak bisa digunakan lagi!
+❌ Rear sudah di index 4, tapi masih ada space kosong
+                            </pre>
+                            <p style="color: #856404; margin-top: 1em;">
+                                <strong>Solusi:</strong> Gunakan <span style="color: #d32f2f;">Circular Queue</span> 
+                                atau <span style="color: #d32f2f;">Linked List</span>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 5: Deklarasi Queue dengan Linked List -->
+            <section>
+                <section>
+                    <h2>🔗 Implementasi Queue dengan Linked List</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <h3>Keuntungan Linked List:</h3>
+                        <ul style="font-size: 1.1em; line-height: 1.8;">
+                            <li>✅ <strong>Dynamic Size</strong> - Tidak ada batasan ukuran</li>
+                            <li>✅ <strong>No Wasted Space</strong> - Tidak ada ruang terbuang</li>
+                            <li>✅ <strong>Efficient</strong> - Enqueue dan Dequeue O(1)</li>
+                            <li>✅ <strong>Flexible</strong> - Bisa tumbuh sesuai kebutuhan</li>
+                        </ul>
+                        <div style="margin-top: 2em; padding: 20px; background: #e8f5e9; border-radius: 10px;">
+                            <h4>Visualisasi:</h4>
+                            <pre style="font-size: 0.8em;">
+Front                                           Rear
+  ↓                                               ↓
+[10|●]→[20|●]→[30|●]→[40|●]→[50|NULL]
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>💻 Kode: Node Class</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+// Class untuk Node
+class Node {
+    constructor(data) {
+        this.data = data;    // Data yang disimpan
+        this.next = null;    // Pointer ke node berikutnya
+    }
+}
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>💻 Kode: Queue dengan Linked List</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers="1-50|1-7|9-11|13-27|29-47|49-54|56-68">
+class QueueLinkedList {
+    constructor() {
+        this.front = null;  // Pointer ke node depan
+        this.rear = null;   // Pointer ke node belakang
+        this.length = 0;    // Jumlah elemen
+    }
+
+    // Cek apakah queue kosong
+    isEmpty() {
+        return this.front === null;
+    }
+
+    // Enqueue: Tambah elemen ke rear
+    enqueue(data) {
+        const newNode = new Node(data);
+        
+        // Jika queue kosong
+        if (this.isEmpty()) {
+            this.front = newNode;
+            this.rear = newNode;
+        } else {
+            this.rear.next = newNode;
+            this.rear = newNode;
+        }
+        
+        this.length++;
+        console.log(`${data} ditambahkan ke queue`);
+    }
+
+    // Dequeue: Hapus elemen dari front
+    dequeue() {
+        if (this.isEmpty()) {
+            console.log("Queue Underflow! Queue kosong.");
+            return null;
+        }
+        
+        const data = this.front.data;
+        this.front = this.front.next;
+        
+        // Jika queue menjadi kosong
+        if (this.front === null) {
+            this.rear = null;
+        }
+        
+        this.length--;
+        console.log(`${data} dihapus dari queue`);
+        return data;
+    }
+
+    // Peek: Lihat elemen di front
+    peek() {
+        if (this.isEmpty()) {
+            return null;
+        }
+        return this.front.data;
+    }
+
+    // Display: Tampilkan semua elemen
+    display() {
+        if (this.isEmpty()) {
+            console.log("Queue kosong!");
+            return;
+        }
+        
+        let current = this.front;
+        let str = "Queue: ";
+        while (current !== null) {
+            str += current.data + " → ";
+            current = current.next;
+        }
+        str += "NULL";
+        console.log(str);
+    }
+
+    // Size: Dapatkan jumlah elemen
+    size() {
+        return this.length;
+    }
+}
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>🎮 Demo: Queue dengan Linked List</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+// Membuat queue
+const queue = new QueueLinkedList();
+
+// Enqueue beberapa elemen
+queue.enqueue(10);  // Output: 10 ditambahkan ke queue
+queue.enqueue(20);  // Output: 20 ditambahkan ke queue
+queue.enqueue(30);  // Output: 30 ditambahkan ke queue
+queue.enqueue(40);  // Output: 40 ditambahkan ke queue
+
+queue.display();    // Output: Queue: 10 → 20 → 30 → 40 → NULL
+
+console.log("Size:", queue.size());        // Output: Size: 4
+console.log("Front:", queue.peek());       // Output: Front: 10
+
+// Dequeue beberapa elemen
+queue.dequeue();    // Output: 10 dihapus dari queue
+queue.dequeue();    // Output: 20 dihapus dari queue
+
+queue.display();    // Output: Queue: 30 → 40 → NULL
+
+// Enqueue lagi (tidak ada batasan!)
+queue.enqueue(50);
+queue.enqueue(60);
+queue.enqueue(70);
+
+queue.display();    // Output: Queue: 30 → 40 → 50 → 60 → 70 → NULL
+console.log("Size:", queue.size());        // Output: Size: 5
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>📊 Perbandingan: Array vs Linked List</h2>
+                    <table style="font-size: 0.9em; margin: 2em auto;">
+                        <thead>
+                            <tr style="background: #1565C0; color: white;">
+                                <th>Aspek</th>
+                                <th>Array</th>
+                                <th>Linked List</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ukuran</strong></td>
+                                <td>❌ Fixed (Tetap)</td>
+                                <td>✅ Dynamic (Dinamis)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memory</strong></td>
+                                <td>✅ Contiguous (Berurutan)</td>
+                                <td>❌ Non-contiguous</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wasted Space</strong></td>
+                                <td>❌ Ada (setelah dequeue)</td>
+                                <td>✅ Tidak ada</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Enqueue</strong></td>
+                                <td>⚡ O(1)</td>
+                                <td>⚡ O(1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dequeue</strong></td>
+                                <td>⚡ O(1)</td>
+                                <td>⚡ O(1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memory Overhead</strong></td>
+                                <td>✅ Rendah</td>
+                                <td>❌ Tinggi (pointer)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementation</strong></td>
+                                <td>✅ Sederhana</td>
+                                <td>❌ Lebih kompleks</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+
+            <!-- Slide 6: Circular Queue -->
+            <section>
+                <section>
+                    <h2>🔄 Circular Queue</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="definition-box">
+                            <h3>Apa itu Circular Queue?</h3>
+                            <p style="font-size: 1.2em; line-height: 1.8;">
+                                <strong>Circular Queue</strong> adalah variasi dari queue biasa dimana 
+                                elemen terakhir terhubung kembali ke elemen pertama, membentuk struktur 
+                                <span style="color: #1565C0;">circular (melingkar)</span>.
+                            </p>
+                        </div>
+                        <div style="margin-top: 2em; text-align: center;">
+                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220816162225/CircularQueue.png" 
+                                 alt="Circular Queue" style="max-width: 500px; border-radius: 10px;">
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>🎯 Keuntungan Circular Queue</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="advantage-box">
+                            <h3>✅ Mengatasi Wasted Space</h3>
+                            <p>Space yang kosong di depan bisa digunakan kembali</p>
+                        </div>
+                        <div class="advantage-box">
+                            <h3>✅ Efisien Memory</h3>
+                            <p>Memanfaatkan seluruh kapasitas array</p>
+                        </div>
+                        <div class="advantage-box">
+                            <h3>✅ Fixed Size</h3>
+                            <p>Cocok untuk aplikasi dengan buffer size tetap</p>
+                        </div>
+                        <div class="advantage-box">
+                            <h3>✅ Fast Operations</h3>
+                            <p>Enqueue dan Dequeue tetap O(1)</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>🔢 Konsep Modulo dalam Circular Queue</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <p style="font-size: 1.2em; margin-bottom: 1em;">
+                            Circular Queue menggunakan operasi <strong>modulo (%)</strong> untuk 
+                            "melingkar" kembali ke awal array:
+                        </p>
+                        <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 1em 0;">
+                            <pre style="font-size: 1.1em;">
+<strong>Formula:</strong>
+rear = (rear + 1) % size
+front = (front + 1) % size
+                            </pre>
+                        </div>
+                        <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin-top: 1em;">
+                            <h4>Contoh dengan size = 5:</h4>
+                            <pre style="font-size: 0.9em;">
+rear = 4
+rear = (4 + 1) % 5 = 0  ← Kembali ke index 0!
+
+rear = 0
+rear = (0 + 1) % 5 = 1
+
+rear = 3
+rear = (3 + 1) % 5 = 4
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>💻 Kode: Circular Queue</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers="1-60|1-7|9-11|13-16|18-33|35-54|56-61">
+class CircularQueue {
+    constructor(size) {
+        this.items = new Array(size);
+        this.front = -1;
+        this.rear = -1;
+        this.size = size;
+    }
+
+    isEmpty() {
+        return this.front === -1;
+    }
+
+    isFull() {
+        return (this.rear + 1) % this.size === this.front;
+    }
+
+    // Enqueue dengan circular logic
+    enqueue(element) {
+        if (this.isFull()) {
+            console.log("Queue Overflow! Queue sudah penuh.");
+            return false;
+        }
+        
+        if (this.isEmpty()) {
+            this.front = 0;
+            this.rear = 0;
+        } else {
+            this.rear = (this.rear + 1) % this.size;  // Circular!
+        }
+        
+        this.items[this.rear] = element;
+        console.log(`${element} ditambahkan ke queue`);
+        return true;
+    }
+
+    // Dequeue dengan circular logic
+    dequeue() {
+        if (this.isEmpty()) {
+            console.log("Queue Underflow! Queue kosong.");
+            return null;
+        }
+        
+        const element = this.items[this.front];
+        
+        // Jika hanya ada 1 elemen
+        if (this.front === this.rear) {
+            this.front = -1;
+            this.rear = -1;
+        } else {
+            this.front = (this.front + 1) % this.size;  // Circular!
+        }
+        
+        console.log(`${element} dihapus dari queue`);
+        return element;
+    }
+
+    peek() {
+        if (this.isEmpty()) {
+            return null;
+        }
+        return this.items[this.front];
+    }
+
+    display() {
+        if (this.isEmpty()) {
+            console.log("Queue kosong!");
+            return;
+        }
+        
+        let str = "Circular Queue: ";
+        let i = this.front;
+        
+        while (true) {
+            str += this.items[i] + " ";
+            if (i === this.rear) break;
+            i = (i + 1) % this.size;  // Circular iteration!
+        }
+        
+        console.log(str);
+        console.log(`Front: ${this.front}, Rear: ${this.rear}`);
+    }
+}
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>🎮 Demo: Circular Queue</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+// Membuat circular queue dengan kapasitas 5
+const cQueue = new CircularQueue(5);
+
+// Enqueue 5 elemen (penuh)
+cQueue.enqueue(10);  // rear = 0
+cQueue.enqueue(20);  // rear = 1
+cQueue.enqueue(30);  // rear = 2
+cQueue.enqueue(40);  // rear = 3
+cQueue.enqueue(50);  // rear = 4
+
+cQueue.display();
+// Output: Circular Queue: 10 20 30 40 50
+// Front: 0, Rear: 4
+
+// Dequeue 2 elemen
+cQueue.dequeue();    // front = 1
+cQueue.dequeue();    // front = 2
+
+cQueue.display();
+// Output: Circular Queue: 30 40 50
+// Front: 2, Rear: 4
+
+// Enqueue 2 elemen lagi (memanfaatkan space di depan!)
+cQueue.enqueue(60);  // rear = 0 (circular!)
+cQueue.enqueue(70);  // rear = 1 (circular!)
+
+cQueue.display();
+// Output: Circular Queue: 30 40 50 60 70
+// Front: 2, Rear: 1
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>📊 Visualisasi Circular Queue</h2>
+                    <div style="margin: 2em auto;">
+                        <div style="background: #f5f5f5; padding: 30px; border-radius: 10px;">
+                            <h4>State 1: Awal (Kosong)</h4>
+                            <pre style="font-size: 0.8em;">
+Front: -1, Rear: -1
+[ ] [ ] [ ] [ ] [ ]
+ 0   1   2   3   4
+                            </pre>
+                            
+                            <h4 style="margin-top: 2em;">State 2: Setelah Enqueue 10, 20, 30, 40, 50</h4>
+                            <pre style="font-size: 0.8em;">
+Front: 0, Rear: 4
+[10][20][30][40][50]
+ 0   1   2   3   4
+ ↑               ↑
+Front          Rear
+                            </pre>
+                            
+                            <h4 style="margin-top: 2em;">State 3: Setelah Dequeue 2x</h4>
+                            <pre style="font-size: 0.8em;">
+Front: 2, Rear: 4
+[ X][ X][30][40][50]
+ 0   1   2   3   4
+         ↑       ↑
+       Front   Rear
+                            </pre>
+                            
+                            <h4 style="margin-top: 2em;">State 4: Setelah Enqueue 60, 70 (Circular!)</h4>
+                            <pre style="font-size: 0.8em;">
+Front: 2, Rear: 1
+[60][70][30][40][50]
+ 0   1   2   3   4
+     ↑   ↑
+   Rear Front
+   
+🔄 Rear "melingkar" kembali ke index 0 dan 1!
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 7: Aplikasi Queue -->
+            <section>
+                <section>
+                    <h2>🌍 Aplikasi Queue dalam Dunia Nyata</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2em; margin-top: 2em;">
+                        <div class="application-card">
+                            <h3>💻 Operating Systems</h3>
+                            <ul style="text-align: left; font-size: 0.9em;">
+                                <li>CPU Scheduling</li>
+                                <li>Disk Scheduling</li>
+                                <li>Process Management</li>
+                            </ul>
+                        </div>
+                        <div class="application-card">
+                            <h3>🌐 Networking</h3>
+                            <ul style="text-align: left; font-size: 0.9em;">
+                                <li>Router Packet Queue</li>
+                                <li>Request Handling</li>
+                                <li>Buffer Management</li>
+                            </ul>
+                        </div>
+                        <div class="application-card">
+                            <h3>🎮 Gaming</h3>
+                            <ul style="text-align: left; font-size: 0.9em;">
+                                <li>Turn-based Games</li>
+                                <li>Matchmaking Queue</li>
+                                <li>Event Queue</li>
+                            </ul>
+                        </div>
+                        <div class="application-card">
+                            <h3>📱 Applications</h3>
+                            <ul style="text-align: left; font-size: 0.9em;">
+                                <li>Message Queue</li>
+                                <li>Task Scheduling</li>
+                                <li>Breadth-First Search</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>🔍 BFS (Breadth-First Search) dengan Queue</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <p style="font-size: 1.1em; margin-bottom: 1em;">
+                            Queue adalah struktur data utama dalam algoritma BFS untuk traversal graph/tree
+                        </p>
+                        <pre><code class="javascript" data-trim data-line-numbers>
+function BFS(graph, startNode) {
+    const visited = new Set();
+    const queue = new QueueLinkedList();
+    
+    queue.enqueue(startNode);
+    visited.add(startNode);
+    
+    while (!queue.isEmpty()) {
+        const node = queue.dequeue();
+        console.log("Visiting:", node);
+        
+        // Tambahkan semua neighbor yang belum dikunjungi
+        for (let neighbor of graph[node]) {
+            if (!visited.has(neighbor)) {
+                visited.add(neighbor);
+                queue.enqueue(neighbor);
+            }
+        }
+    }
+}
+
+// Contoh graph
+const graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E']
+};
+
+BFS(graph, 'A');
+// Output: Visiting: A, B, C, D, E, F
+                        </code></pre>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 8: Studi Kasus -->
+            <section>
+                <section>
+                    <h2>📝 Studi Kasus 1: Sistem Antrian Bank</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="case-study-box">
+                            <h3>🏦 Problem:</h3>
+                            <p>
+                                Sebuah bank memiliki 3 teller. Nasabah datang dan mengambil nomor antrian.
+                                Implementasikan sistem antrian untuk mengelola nasabah.
+                            </p>
+                            <h3 style="margin-top: 1em;">📋 Requirements:</h3>
+                            <ul>
+                                <li>Nasabah bisa join antrian dengan nomor unik</li>
+                                <li>Teller bisa memanggil nasabah berikutnya</li>
+                                <li>Bisa cek siapa yang sedang di depan antrian</li>
+                                <li>Bisa cek berapa banyak nasabah yang menunggu</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>💻 Solusi: Sistem Antrian Bank</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+class BankQueueSystem {
+    constructor() {
+        this.queue = new QueueLinkedList();
+        this.currentNumber = 1;
+        this.servedCustomers = 0;
+    }
+
+    // Nasabah mengambil nomor antrian
+    takeNumber(customerName) {
+        const ticket = {
+            number: this.currentNumber,
+            name: customerName,
+            time: new Date().toLocaleTimeString()
+        };
+        
+        this.queue.enqueue(ticket);
+        console.log(`\n🎫 Nomor Antrian: ${this.currentNumber}`);
+        console.log(`👤 Nama: ${customerName}`);
+        console.log(`⏰ Waktu: ${ticket.time}`);
+        
+        this.currentNumber++;
+    }
+
+    // Teller memanggil nasabah berikutnya
+    callNext(tellerNumber) {
+        if (this.queue.isEmpty()) {
+            console.log(`\n❌ Teller ${tellerNumber}: Tidak ada antrian`);
+            return null;
+        }
+        
+        const customer = this.queue.dequeue();
+        this.servedCustomers++;
+        
+        console.log(`\n📢 Teller ${tellerNumber} memanggil:`);
+        console.log(`   Nomor: ${customer.number}`);
+        console.log(`   Nama: ${customer.name}`);
+        
+        return customer;
+    }
+
+    // Cek nasabah berikutnya tanpa memanggil
+    checkNext() {
+        if (this.queue.isEmpty()) {
+            console.log("\n✅ Tidak ada antrian");
+            return null;
+        }
+        
+        const next = this.queue.peek();
+        console.log(`\n👀 Nasabah berikutnya:`);
+        console.log(`   Nomor: ${next.number}`);
+        console.log(`   Nama: ${next.name}`);
+        
+        return next;
+    }
+
+    // Statistik antrian
+    getStats() {
+        console.log("\n📊 STATISTIK ANTRIAN");
+        console.log("=".repeat(40));
+        console.log(`Nasabah menunggu: ${this.queue.size()}`);
+        console.log(`Nasabah terlayani: ${this.servedCustomers}`);
+        console.log(`Total nasabah: ${this.currentNumber - 1}`);
+    }
+
+    // Tampilkan semua antrian
+    displayQueue() {
+        console.log("\n📋 DAFTAR ANTRIAN");
+        console.log("=".repeat(40));
+        this.queue.display();
+    }
+}
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>🎮 Demo: Sistem Antrian Bank</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+const bank = new BankQueueSystem();
+
+// Nasabah mengambil nomor
+bank.takeNumber("Budi");
+bank.takeNumber("Ani");
+bank.takeNumber("Citra");
+bank.takeNumber("Doni");
+bank.takeNumber("Eka");
+
+bank.displayQueue();
+bank.getStats();
+
+// Teller mulai melayani
+bank.callNext(1);  // Teller 1 panggil Budi
+bank.callNext(2);  // Teller 2 panggil Ani
+bank.callNext(3);  // Teller 3 panggil Citra
+
+bank.displayQueue();
+bank.checkNext();  // Cek siapa berikutnya
+
+bank.callNext(1);  // Teller 1 panggil Doni
+bank.callNext(2);  // Teller 2 panggil Eka
+
+bank.getStats();
+bank.callNext(3);  // Tidak ada antrian lagi
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>📝 Studi Kasus 2: Print Queue</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="case-study-box">
+                            <h3>🖨️ Problem:</h3>
+                            <p>
+                                Implementasikan sistem print queue dimana dokumen dikirim ke printer
+                                dan dicetak sesuai urutan (FIFO). Setiap dokumen memiliki jumlah halaman
+                                yang berbeda.
+                            </p>
+                            <h3 style="margin-top: 1em;">📋 Requirements:</h3>
+                            <ul>
+                                <li>Bisa menambahkan dokumen ke print queue</li>
+                                <li>Printer mencetak dokumen satu per satu</li>
+                                <li>Tampilkan estimasi waktu tunggu</li>
+                                <li>Bisa cancel dokumen yang sedang di queue</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>💻 Solusi: Print Queue System</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+class PrintQueueSystem {
+    constructor(pagesPerMinute = 10) {
+        this.queue = new QueueLinkedList();
+        this.pagesPerMinute = pagesPerMinute;
+        this.totalPrinted = 0;
+        this.isPrinting = false;
+    }
+
+    // Tambah dokumen ke queue
+    addDocument(docName, pages, owner) {
+        const document = {
+            id: Date.now(),
+            name: docName,
+            pages: pages,
+            owner: owner,
+            addedTime: new Date().toLocaleTimeString()
+        };
+        
+        this.queue.enqueue(document);
+        
+        console.log(`\n📄 Dokumen ditambahkan ke queue:`);
+        console.log(`   Nama: ${docName}`);
+        console.log(`   Halaman: ${pages}`);
+        console.log(`   Owner: ${owner}`);
+        console.log(`   Waktu: ${document.addedTime}`);
+        
+        this.showEstimatedWaitTime();
+    }
+
+    // Cetak dokumen berikutnya
+    printNext() {
+        if (this.queue.isEmpty()) {
+            console.log("\n✅ Print queue kosong");
+            return null;
+        }
+        
+        const doc = this.queue.dequeue();
+        const printTime = doc.pages / this.pagesPerMinute;
+        
+        console.log(`\n🖨️ PRINTING...`);
+        console.log(`   Dokumen: ${doc.name}`);
+        console.log(`   Owner: ${doc.owner}`);
+        console.log(`   Halaman: ${doc.pages}`);
+        console.log(`   Estimasi: ${printTime.toFixed(1)} menit`);
+        
+        this.totalPrinted += doc.pages;
+        
+        return doc;
+    }
+
+    // Estimasi waktu tunggu
+    showEstimatedWaitTime() {
+        if (this.queue.isEmpty()) {
+            console.log("   ⏱️ Estimasi tunggu: 0 menit");
+            return;
+        }
+        
+        let totalPages = 0;
+        let current = this.queue.front;
+        
+        while (current !== null) {
+            totalPages += current.data.pages;
+            current = current.next;
+        }
+        
+        const waitTime = totalPages / this.pagesPerMinute;
+        console.log(`   ⏱️ Estimasi tunggu: ${waitTime.toFixed(1)} menit`);
+    }
+
+    // Tampilkan queue
+    displayQueue() {
+        if (this.queue.isEmpty()) {
+            console.log("\n📋 Print queue kosong");
+            return;
+        }
+        
+        console.log("\n📋 PRINT QUEUE");
+        console.log("=".repeat(60));
+        
+        let current = this.queue.front;
+        let position = 1;
+        
+        while (current !== null) {
+            const doc = current.data;
+            console.log(`${position}. ${doc.name} (${doc.pages} hal) - ${doc.owner}`);
+            current = current.next;
+            position++;
+        }
+    }
+
+    // Statistik
+    getStats() {
+        console.log("\n📊 PRINT STATISTICS");
+        console.log("=".repeat(40));
+        console.log(`Dokumen di queue: ${this.queue.size()}`);
+        console.log(`Total halaman tercetak: ${this.totalPrinted}`);
+        console.log(`Kecepatan printer: ${this.pagesPerMinute} hal/menit`);
+    }
+}
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h2>🎮 Demo: Print Queue System</h2>
+                    <pre><code class="javascript" data-trim data-line-numbers>
+const printer = new PrintQueueSystem(10); // 10 pages per minute
+
+// Tambah beberapa dokumen
+printer.addDocument("Laporan Keuangan.pdf", 25, "Budi");
+printer.addDocument("Proposal Project.docx", 15, "Ani");
+printer.addDocument("Skripsi.pdf", 100, "Citra");
+printer.addDocument("Resume.pdf", 2, "Doni");
+
+printer.displayQueue();
+
+// Mulai mencetak
+printer.printNext();  // Cetak Laporan Keuangan
+printer.printNext();  // Cetak Proposal Project
+
+printer.displayQueue();
+printer.getStats();
+
+// Tambah dokumen baru
+printer.addDocument("Invoice.pdf", 5, "Eka");
+
+printer.displayQueue();
+
+// Cetak semua
+printer.printNext();  // Cetak Skripsi
+printer.printNext();  // Cetak Resume
+printer.printNext();  // Cetak Invoice
+
+printer.getStats();
+                    </code></pre>
+                </section>
+            </section>
+
+            <!-- Slide 9: Tugas -->
+            <section>
+                <section data-background-gradient="linear-gradient(to bottom, #1565C0, #0D47A1)">
+                    <h2 style="color: white;">📚 TUGAS PRAKTIKUM</h2>
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin-top: 2em;">
+                        <p style="color: white; font-size: 1.3em;">
+                            Implementasikan sistem Queue untuk menyelesaikan kasus berikut:
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>📝 Tugas 1: Sistem Antrian Rumah Sakit</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="assignment-box">
+                            <h3>🏥 Deskripsi:</h3>
+                            <p>
+                                Buat sistem antrian untuk rumah sakit dengan 3 jenis prioritas:
+                            </p>
+                            <ul>
+                                <li><strong>Emergency (Merah)</strong> - Prioritas tertinggi</li>
+                                <li><strong>Urgent (Kuning)</strong> - Prioritas menengah</li>
+                                <li><strong>Normal (Hijau)</strong> - Prioritas normal</li>
+                            </ul>
+                            
+                            <h3 style="margin-top: 1em;">✅ Requirements:</h3>
+                            <ol>
+                                <li>Gunakan 3 queue terpisah untuk setiap prioritas</li>
+                                <li>Pasien emergency selalu dilayani terlebih dahulu</li>
+                                <li>Implementasikan method:
+                                    <ul>
+                                        <li><code>registerPatient(name, priority)</code></li>
+                                        <li><code>callNextPatient()</code></li>
+                                        <li><code>displayAllQueues()</code></li>
+                                        <li><code>getWaitingStats()</code></li>
+                                    </ul>
+                                </li>
+                                <li>Tampilkan estimasi waktu tunggu per prioritas</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>📝 Tugas 2: Circular Buffer untuk Sensor Data</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="assignment-box">
+                            <h3>📡 Deskripsi:</h3>
+                            <p>
+                                Implementasikan circular buffer untuk menyimpan data sensor suhu.
+                                Buffer memiliki kapasitas maksimal 10 data. Ketika penuh, data
+                                terlama akan ditimpa oleh data baru.
+                            </p>
+                            
+                            <h3 style="margin-top: 1em;">✅ Requirements:</h3>
+                            <ol>
+                                <li>Gunakan Circular Queue dengan size 10</li>
+                                <li>Setiap data berisi: timestamp, temperature, location</li>
+                                <li>Implementasikan method:
+                                    <ul>
+                                        <li><code>addReading(temp, location)</code></li>
+                                        <li><code>getLatestReading()</code></li>
+                                        <li><code>getAverageTemp()</code></li>
+                                        <li><code>displayAllReadings()</code></li>
+                                    </ul>
+                                </li>
+                                <li>Tampilkan grafik sederhana dari data suhu</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>📝 Tugas 3: Task Scheduler</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="assignment-box">
+                            <h3>⚙️ Deskripsi:</h3>
+                            <p>
+                                Buat task scheduler sederhana yang menjalankan tasks secara berurutan.
+                                Setiap task memiliki durasi eksekusi yang berbeda.
+                            </p>
+                            
+                            <h3 style="margin-top: 1em;">✅ Requirements:</h3>
+                            <ol>
+                                <li>Gunakan Queue untuk menyimpan tasks</li>
+                                <li>Setiap task berisi: taskName, duration, callback</li>
+                                <li>Implementasikan method:
+                                    <ul>
+                                        <li><code>addTask(name, duration, callback)</code></li>
+                                        <li><code>executeNext()</code></li>
+                                        <li><code>executeAll()</code></li>
+                                        <li><code>getTotalDuration()</code></li>
+                                    </ul>
+                                </li>
+                                <li>Simulasikan eksekusi dengan setTimeout</li>
+                                <li>Tampilkan progress bar sederhana</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>📝 Bonus Challenge: Multi-Level Queue</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="bonus-box">
+                            <h3>🌟 Deskripsi:</h3>
+                            <p>
+                                Implementasikan Multi-Level Queue untuk CPU Scheduling dengan
+                                3 level prioritas. Setiap level memiliki time quantum berbeda.
+                            </p>
+                            
+                            <h3 style="margin-top: 1em;">✅ Requirements:</h3>
+                            <ol>
+                                <li>Level 1 (High Priority): Time Quantum = 2ms</li>
+                                <li>Level 2 (Medium Priority): Time Quantum = 4ms</li>
+                                <li>Level 3 (Low Priority): Time Quantum = 8ms</li>
+                                <li>Jika process tidak selesai, turun ke level berikutnya</li>
+                                <li>Implementasikan Round Robin scheduling per level</li>
+                                <li>Tampilkan Gantt Chart eksekusi</li>
+                            </ol>
+                            
+                            <p style="color: #f57c00; margin-top: 1em;">
+                                <strong>⭐ Bonus Point:</strong> +20 jika berhasil!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>📋 Kriteria Penilaian</h2>
+                    <table style="font-size: 0.9em; margin: 2em auto; width: 90%;">
+                        <thead>
+                            <tr style="background: #1565C0; color: white;">
+                                <th>Aspek</th>
+                                <th>Bobot</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Correctness</strong></td>
+                                <td>40%</td>
+                                <td>Program berjalan dengan benar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Code Quality</strong></td>
+                                <td>25%</td>
+                                <td>Clean code, readable, well-structured</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementation</strong></td>
+                                <td>20%</td>
+                                <td>Menggunakan Queue dengan tepat</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Documentation</strong></td>
+                                <td>10%</td>
+                                <td>Komentar dan penjelasan kode</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Creativity</strong></td>
+                                <td>5%</td>
+                                <td>Fitur tambahan dan UI</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top: 2em; padding: 20px; background: #fff3cd; border-radius: 10px;">
+                        <p style="color: #856404; font-size: 1.1em;">
+                            <strong>⏰ Deadline:</strong> 08 Desember 2025, 23:59 WIB<br>
+                            <strong>📧 Submit:</strong> Email ke [email protected]<br>
+                            <strong>📦 Format:</strong> ZIP file (nama_npm_tugas_queue.zip)
+                        </p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 10: Kesimpulan -->
+            <section>
+                <section>
+                    <h2>📌 Kesimpulan</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <div class="conclusion-box">
+                            <h3>✅ Apa yang sudah kita pelajari:</h3>
+                            <ul style="font-size: 1.1em; line-height: 2;">
+                                <li>Queue adalah struktur data <strong>FIFO</strong></li>
+                                <li>Implementasi Queue dengan <strong>Array</strong> dan <strong>Linked List</strong></li>
+                                <li><strong>Circular Queue</strong> mengatasi masalah wasted space</li>
+                                <li>Queue digunakan dalam banyak aplikasi real-world</li>
+                                <li>Operasi dasar: Enqueue, Dequeue, Peek - semua <strong>O(1)</strong></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="key-takeaway-box" style="margin-top: 2em;">
+                            <h3>🎯 Key Takeaways:</h3>
+                            <ul style="font-size: 1.1em; line-height: 2;">
+                                <li>Pilih <strong>Array</strong> jika ukuran fixed dan memory contiguous</li>
+                                <li>Pilih <strong>Linked List</strong> jika ukuran dynamic</li>
+                                <li>Gunakan <strong>Circular Queue</strong> untuk buffer dengan size tetap</li>
+                                <li>Queue sangat penting untuk <strong>scheduling</strong> dan <strong>buffering</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>📚 Referensi & Bahan Bacaan</h2>
+                    <div style="text-align: left; margin: 2em auto; max-width: 900px;">
+                        <ul style="font-size: 1.1em; line-height: 2;">
+                            <li>📖 <strong>Introduction to Algorithms</strong> - Cormen, Leiserson, Rivest, Stein</li>
+                            <li>📖 <strong>Data Structures and Algorithms in JavaScript</strong> - Michael McMillan</li>
+                            <li>🌐 <a href="https://www.geeksforgeeks.org/queue-data-structure/" target="_blank">GeeksforGeeks - Queue Data Structure</a></li>
+                            <li>🌐 <a href="https://visualgo.net/en/list" target="_blank">VisuAlgo - Queue Visualization</a></li>
+                            <li>🌐 <a href="https://www.programiz.com/dsa/queue" target="_blank">Programiz - Queue Tutorial</a></li>
+                            <li>📺 <strong>YouTube:</strong> Abdul Bari - Queue Data Structure</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section data-background-gradient="linear-gradient(to bottom, #283593, #1565C0)">
+                    <h2 style="color: white; font-size: 2.5em;">❓ SESI TANYA JAWAB</h2>
+                    <div style="margin-top: 3em;">
+                        <p style="color: #E3F2FD; font-size: 1.3em;">
+                            Ada pertanyaan tentang Queue?
+                        </p>
+                        <p style="color: white; font-size: 1.5em; margin-top: 2em;">
+                            🙋‍♂️ Silakan bertanya!
+                        </p>
+                    </div>
+                </section>
+
+                <section data-background-gradient="linear-gradient(to bottom, #1565C0, #0D47A1)">
+                    <h1 style="color: white; font-size: 3em;">TERIMA KASIH! 🙏</h1>
+                    <div style="margin-top: 3em;">
+                        <p style="color: #E3F2FD; font-size: 1.3em;">
+                            Semoga materi ini bermanfaat!
+                        </p>
+                        <p style="color: white; font-size: 1.2em; margin-top: 2em;">
+                            📧 Email: [email protected]<br>
+                            💬 Discord: #struktur-data<br>
+                            📚 Materi: github.com/username/queue-materials
+                        </p>
+                        <p style="color: #E3F2FD; font-size: 1.5em; margin-top: 3em;">
+                            Selamat mengerjakan tugas! 💪
+                        </p>
+                    </div>
+                </section>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/zoom/zoom.min.js"></script>
+    <script src="js/custom.js"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+/* Custom Styles for Queue Presentation */
+
+:root {
+    --primary-color: #1565C0;
+    --secondary-color: #283593;
+    --accent-color: #0D47A1;
+    --success-color: #4CAF50;
+    --warning-color: #FF9800;
+    --danger-color: #F44336;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.reveal {
+    font-size: 32px;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+    text-transform: none;
+    font-weight: 700;
+}
+
+.reveal h1 {
+    font-size: 2.5em;
+    color: var(--primary-color);
+}
+
+.reveal h2 {
+    font-size: 2em;
+    color: var(--secondary-color);
+    margin-bottom: 0.5em;
+}
+
+.reveal h3 {
+    font-size: 1.5em;
+    color: var(--primary-color);
+}
+
+/* Agenda Items */
+.agenda-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px 30px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.agenda-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+.agenda-item h3 {
+    color: white;
+    margin: 0 0 10px 0;
+    font-size: 1.3em;
+}
+
+.agenda-item p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* Definition Box */
+.definition-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+/* Example Cards */
+.example-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--primary-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.example-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.example-card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+    font-size: 1.3em;
+}
+
+.example-card p {
+    color: #555;
+    margin-bottom: 0;
+    font-size: 0.9em;
+}
+
+/* Operation Box */
+.operation-box {
+    background: #f8f9fa;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.operation-box:hover {
+    background: #e3f2fd;
+    transform: translateX(10px);
+}
+
+.operation-box h3 {
+    margin-top: 0;
+    color: var(--secondary-color);
+    font-size: 1.2em;
+}
+
+.operation-box p {
+    margin: 5px 0;
+    color: #555;
+}
+
+/* Problem Box */
+.problem-box {
+    background: #fff3cd;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #ffc107;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.problem-box h3 {
+    color: #856404;
+    margin-top: 0;
+}
+
+/* Advantage Box */
+.advantage-box {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.advantage-box:hover {
+    transform: scale(1.05);
+}
+
+.advantage-box h3 {
+    margin-top: 0;
+    color: white;
+    font-size: 1.2em;
+}
+
+.advantage-box p {
+    margin-bottom: 0;
+    font-size: 0.9em;
+}
+
+/* Application Card */
+.application-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.application-card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+/* Case Study Box */
+.case-study-box {
+    background: #e8f5e9;
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #4CAF50;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.case-study-box h3 {
+    color: #2e7d32;
+    margin-top: 0;
+}
+
+.case-study-box ul, .case-study-box ol {
+    text-align: left;
+    color: #1b5e20;
+}
+
+/* Assignment Box */
+.assignment-box {
+    background: #e3f2fd;
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.assignment-box h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.assignment-box ul, .assignment-box ol {
+    text-align: left;
+    color: #0d47a1;
+}
+
+.assignment-box code {
+    background: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #d32f2f;
+    font-family: 'Courier New', monospace;
+}
+
+/* Bonus Box */
+.bonus-box {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+.bonus-box h3 {
+    color: white;
+    margin-top: 0;
+}
+
+.bonus-box ul, .bonus-box ol {
+    text-align: left;
+    color: white;
+}
+
+/* Conclusion Box */
+.conclusion-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+.conclusion-box h3 {
+    color: white;
+    margin-top: 0;
+}
+
+.conclusion-box ul {
+    color: white;
+}
+
+/* Key Takeaway Box */
+.key-takeaway-box {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+.key-takeaway-box h3 {
+    color: white;
+    margin-top: 0;
+}
+
+.key-takeaway-box ul {
+    color: white;
+}
+
+/* Code Blocks */
+.reveal pre {
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.reveal code {
+    font-family: 'Courier New', Courier, monospace;
+    padding: 20px;
+    border-radius: 8px;
+    max-height: 600px;
+    font-size: 0.7em;
+    line-height: 1.4;
+}
+
+/* Tables */
+.reveal table {
+    border-collapse: collapse;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.reveal table th {
+    padding: 15px;
+    font-weight: 700;
+}
+
+.reveal table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.reveal table tbody tr:hover {
+    background: #f5f5f5;
+}
+
+/* Lists */
+.reveal ul, .reveal ol {
+    margin-left: 0;
+}
+
+.reveal li {
+    margin: 10px 0;
+}
+
+/* Links */
+.reveal a {
+    color: var(--primary-color);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.3s ease;
+}
+
+.reveal a:hover {
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* Strong Text */
+.reveal strong {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Inline Code */
+.reveal :not(pre) > code {
+    background: #f5f5f5;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #d32f2f;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal .slides section {
+    animation: fadeInUp 0.6s ease;
+}
+
+/* Progress Bar */
+.reveal .progress {
+    background: rgba(0, 0, 0, 0.2);
+    height: 5px;
+}
+
+.reveal .progress span {
+    background: var(--primary-color);
+}
+
+/* Controls */
+.reveal .controls {
+    color: var(--primary-color);
+}
+
+/* Slide Number */
+.reveal .slide-number {
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .reveal {
+        font-size: 24px;
+    }
+    
+    .example-card, .application-card {
+        margin: 10px 0;
+    }
+    
+    .reveal code {
+        font-size: 0.6em;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .reveal .slides section {
+        page-break-after: always;
+    }
+}
